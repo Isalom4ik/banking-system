@@ -1,0 +1,19 @@
+# Java
+java-app/target/
+*.class
+*.jar
+*.log
+
+# Node
+web-app/node_modules/
+web-app/.env
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

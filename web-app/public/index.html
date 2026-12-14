@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banking Transactions — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="auth-panel" class="auth-container">
+    <div class="auth-card">
+      <div class="brand" style="justify-content: center; margin-bottom: 24px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <line x1="7" y1="15" x2="7.01" y2="15"></line>
+          <line x1="11" y1="15" x2="13" y2="15"></line>
+        </svg>
+        <span>Banking System</span>
+      </div>
+      <h2 style="text-align: center; margin-bottom: 20px; font-size: 20px;" data-i18n="loginTitle">Вход в систему</h2>
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label class="label-text" for="login" data-i18n="login">Логин</label>
+        <input type="text" id="login" value="admin" placeholder="Введите логин">
+      </div>
+      <div class="form-group" style="margin-bottom: 24px;">
+        <label class="label-text" for="password" data-i18n="password">Пароль</label>
+        <input type="password" id="password" value="admin" placeholder="Введите пароль">
+      </div>
+      <button onclick="login()" class="btn btn-primary" style="width: 100%;" data-i18n="loginBtn">Войти</button>
+    </div>
+  </div>
+
+  <div id="main-app" style="display: none;">
+    <header class="app-header">
+      <div class="header-inner" style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <line x1="7" y1="15" x2="7.01" y2="15"></line>
+            <line x1="11" y1="15" x2="13" y2="15"></line>
+          </svg>
+          <span data-i18n="brand">Банковские транзакции</span>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <button id="theme-toggle" class="btn btn-ghost" style="padding: 8px 12px; font-size: 13px;" title="Сменить тему">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <select id="lang-select" class="btn btn-ghost" style="padding: 8px 12px; font-size: 13px;">
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+            <option value="kk">KZ</option>
+          </select>
+          <button onclick="logout()" class="btn btn-ghost" style="padding: 6px 12px; font-size: 13px;" data-i18n="logout">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="card form-card">
+        <h2 id="form-title" class="card-title" data-i18n="newTransaction">Новая транзакция</h2>
+        
+        <form id="form">
+          <input type="hidden" id="id">
+          
+          <div class="form-group amount-group">
+            <label class="label-text" for="amount" data-i18n="amount">Сумма операции</label>
+            <div class="amount-input-wrap">
+              <input type="number" id="amount" step="0.01" placeholder="0.00" class="amount-input" required>
+              <select id="currency" class="currency-select">
+                <option value="KZT">KZT ₸</option>
+                <option value="USD">USD $</option>
+                <option value="EUR">EUR €</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label-text" for="transaction_type" data-i18n="type">Тип операции</label>
+              <select id="transaction_type">
+                <option value="DEPOSIT">Пополнение</option>
+                <option value="WITHDRAWAL">Снятие</option>
+                <option value="TRANSFER" selected>Перевод</option>
+                <option value="PAYMENT">Оплата</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="label-text" for="status" data-i18n="status">Статус</label>
+              <select id="status">
+                <option value="PENDING">В обработке</option>
+                <option value="COMPLETED" selected>Завершена</option>
+                <option value="FAILED">Ошибка</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label-text" for="source_account" data-i18n="source">Счет списания</label>
+              <input type="text" id="source_account" placeholder="KZ12 3456 7890 1234">
+            </div>
+            <div class="form-group">
+              <label class="label-text" for="target_account" data-i18n="target">Счет зачисления</label>
+              <input type="text" id="target_account" placeholder="KZ98 7654 3210 9876">
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label-text" for="transaction_date" data-i18n="date">Дата и время</label>
+              <input type="datetime-local" id="transaction_date" required>
+            </div>
+            <div class="form-group">
+              <label class="label-text" for="description" data-i18n="description">Описание</label>
+              <input type="text" id="description" placeholder="Оплата услуг, перевод и т.д.">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="resetBtn" class="btn btn-ghost" data-i18n="clear">Очистить</button>
+            <button type="submit" class="btn btn-primary" data-i18n="save">Сохранить транзакцию</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card table-card">
+        <h2 class="card-title" data-i18n="history">История транзакций</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="id">ID</th>
+                <th data-i18n="amount">Сумма</th>
+                <th data-i18n="type">Тип</th>
+                <th data-i18n="status">Статус</th>
+                <th data-i18n="date">Дата</th>
+                <th class="text-right" data-i18n="actions">Действия</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
